@@ -12,3 +12,5 @@
 # suite fails, and so does doctor). Delete it then.
 
 # v0.1.1: "a patch cut before the freeze was part of the release; ruled by the owner"
+
+v0.2.1: "a release-please patch cut 2026-11-04 without a frozen edition; held, not frozen late, ruled by Jeston 2026-11-28"
