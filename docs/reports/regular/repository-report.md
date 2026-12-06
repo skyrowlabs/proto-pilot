@@ -1,6 +1,6 @@
 ---
 commit_range: v0.3.0..HEAD
-generated: "2026-11-29T04:02:14Z"
+generated: "2026-12-06T04:00:43Z"
 previous_release: v0.3.0
 release: unreleased
 status: in-flight
@@ -8,14 +8,24 @@ status: in-flight
 
 # Repository Report
 
-> **Window:** unreleased (since v0.3.0) — `v0.3.0..HEAD` (139 commits, at `27ce785`)
+> **Window:** unreleased (since v0.3.0) — `v0.3.0..HEAD` (145 commits, at `d8facc1`)
 
 Nothing in this window is in production. All of it is on `develop`, waiting for
-the release after v0.3.0. That release removes fourteen commands (`bb5058b`) and
-adds the brief flags (`dbfd81b`). Since the last edition (`8b727f2`) it also adds
-five verbs that revise a finished plan (merged in `667b2fd`, PR #44).
+the release after v0.3.0. That release removes fourteen commands (`bb5058b`),
+adds the brief flags (`dbfd81b`) and adds five verbs that revise a finished plan
+(merged in `667b2fd`, PR #44).
+
+**Nothing meaningful changed since the last edition (`3e14f6b`).** The only
+commits after it raise two floors in `scripts/requirements.txt` (`79deae6`,
+`df607d8`). No file under `protopilot/` or `tests/` changed, so every location
+cited below still holds at `d8facc1`.
 
 ## Metrics
+
+The collected data was taken at `27ce785` and counts 139 commits; the window at
+`d8facc1` has 145. The six it misses are the last edition's commit, the two
+dependency bumps and their three merges. Every figure below is the collected
+data's, at `27ce785`.
 
 | Figure | Value |
 | ------ | ----- |
@@ -34,12 +44,12 @@ test results, so this report gives none.
 
 ## What changed
 
-The last edition covered everything up to `8b727f2`, listed by subsystem:
+The edition before last covered everything up to `8b727f2`, listed by subsystem:
 the brief, *Where to start*, the worked example, the removal of prototyping,
 research, and plans in the registry. Nothing there has been reverted. This section
 covers what came after it.
 
-**Revising a finished plan (`protopilot/cli.py`, `protopilot/plan/pipeline.py`, `revising.py`)** — new since the last edition
+**Revising a finished plan (`protopilot/cli.py`, `protopilot/plan/pipeline.py`, `revising.py`)** — new since the edition before last
 - Five new top-level verbs: `proto answer` (`4427995`, `protopilot/cli.py:450`),
   `proto topic rename` (`8f99736`, `:489`), `proto topic drop` and `add`
   (`0f61b2a`, `:505`, `:524`), and `proto research SLUG` (`7b4dbaa`, `:542`). Each
@@ -87,6 +97,11 @@ covers what came after it.
   merged in `9911b6c`. They bring `tests/test_like_ci.py`,
   `tests/test_upgrade_is_finished.py`, `tests/test_template_divergence_allowlist.py`
   and `tests/test_release_freeze_allowlist.py`.
+
+**Script dependencies (`scripts/requirements.txt`)** — new since the last edition
+- Dependabot raises `click>=8.5.0` to `>=8.5.1` (`79deae6`, PR #58,
+  `scripts/requirements.txt:11`) and `pyyaml>=6.0.3` to `>=6.0.4` (`df607d8`,
+  PR #59, `:13`). Only the floors moved; `pyproject.toml` is unchanged.
 
 **Release bookkeeping (`scripts/release_freeze_allowlist.yaml`)**
 - `27ce785` holds v0.2.1 as a release without a frozen edition, as ruled on
