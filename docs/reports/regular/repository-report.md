@@ -1,6 +1,6 @@
 ---
 commit_range: v0.3.0..HEAD
-generated: "2026-12-06T04:00:43Z"
+generated: "2026-12-13T04:00:25Z"
 previous_release: v0.3.0
 release: unreleased
 status: in-flight
@@ -8,29 +8,26 @@ status: in-flight
 
 # Repository Report
 
-> **Window:** unreleased (since v0.3.0) — `v0.3.0..HEAD` (145 commits, at `d8facc1`)
+> **Window:** unreleased (since v0.3.0) — `v0.3.0..HEAD` (147 commits, at `0a69afe`)
 
 Nothing in this window is in production. All of it is on `develop`, waiting for
 the release after v0.3.0. That release removes fourteen commands (`bb5058b`),
 adds the brief flags (`dbfd81b`) and adds five verbs that revise a finished plan
 (merged in `667b2fd`, PR #44).
 
-**Nothing meaningful changed since the last edition (`3e14f6b`).** The only
-commits after it raise two floors in `scripts/requirements.txt` (`79deae6`,
-`df607d8`). No file under `protopilot/` or `tests/` changed, so every location
-cited below still holds at `d8facc1`.
+**Nothing changed since the last edition (`6173c08`).** The only commit after it
+is that edition's own merge (`0a69afe`, PR #60); `git diff --stat d8facc1..HEAD`
+touches this file alone, so every location cited below still holds at `0a69afe`.
 
 ## Metrics
 
-The collected data was taken at `27ce785` and counts 139 commits; the window at
-`d8facc1` has 145. The six it misses are the last edition's commit, the two
-dependency bumps and their three merges. Every figure below is the collected
-data's, at `27ce785`.
+The collected data was taken at `0a69afe`, which is HEAD. Every figure below is
+the collected data's.
 
 | Figure | Value |
 | ------ | ----- |
-| Commits | 139 |
-| By type | docs 44 · chore 25 · fix 22 · feat 13 · test 10 · build 1 · refactor 1 (the other 23 have no conventional type; `git log --merges v0.3.0..HEAD` counts 27 merge commits) |
+| Commits | 147 |
+| By type | docs 46 · chore 25 · fix 22 · feat 13 · test 10 · build 3 · refactor 1 (the other 27 have no conventional type) |
 | Captures this job filed and still open (`finding_count`) | 0 |
 | Holding tank | 1 plan, `planned`; ready queue empty; nothing awaiting review |
 
@@ -98,7 +95,7 @@ covers what came after it.
   `tests/test_upgrade_is_finished.py`, `tests/test_template_divergence_allowlist.py`
   and `tests/test_release_freeze_allowlist.py`.
 
-**Script dependencies (`scripts/requirements.txt`)** — new since the last edition
+**Script dependencies (`scripts/requirements.txt`)**
 - Dependabot raises `click>=8.5.0` to `>=8.5.1` (`79deae6`, PR #58,
   `scripts/requirements.txt:11`) and `pyyaml>=6.0.3` to `>=6.0.4` (`df607d8`,
   PR #59, `:13`). Only the floors moved; `pyproject.toml` is unchanged.
