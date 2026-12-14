@@ -154,6 +154,18 @@ jobs:
           python scripts/check_source_doc_refs.py
           python scripts/check_output_discipline.py
 
+      - name: Comment budget
+        # Exit 3 is no subject: no Python or JS/TS of this tree's own yet, only
+        # the template's. A notice, not a red job on a fresh scaffold.
+        run: |
+          status=0
+          python scripts/check_comment_budget.py || status=$?
+          if [ "$status" -eq 3 ]; then
+            echo "::notice::no comment-budget subject: nothing of this tree's own to count"
+            exit 0
+          fi
+          exit "$status"
+
       # The commit-message rule is enforced locally by the `commit-msg` hook,
       # which binds only contributors who ran `pre-commit install` — not a
       # web-UI commit, not a merge made in the GitHub interface, not a machine.
