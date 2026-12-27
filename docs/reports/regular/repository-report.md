@@ -1,6 +1,6 @@
 ---
 commit_range: v0.3.0..HEAD
-generated: "2026-12-20T04:01:13Z"
+generated: "2026-12-27T04:01:45Z"
 previous_release: v0.3.0
 release: unreleased
 status: in-flight
@@ -8,112 +8,126 @@ status: in-flight
 
 # Repository Report
 
-> **Window:** unreleased (since v0.3.0) — `v0.3.0..HEAD` (155 commits, at `81ec705`)
+> **Window:** unreleased (since v0.3.0) — `v0.3.0..HEAD` (157 commits, at `061c624`)
 
-Nothing in this window is in production. All of it is on `develop`, waiting for
-the release after v0.3.0. That release removes fourteen commands (`bb5058b`),
-adds the brief flags (`dbfd81b`) and adds five verbs that revise a finished plan
-(merged in `667b2fd`, PR #44).
+**Nothing but this report has changed since the last edition (`4e7df2c`).** Its
+own commit and merge (`061c624`, PR #64) are the only commits after `81ec705`.
 
-**The product did not change since the last edition (`f2d3626`).**
-`git diff --stat 0a69afe..HEAD -- protopilot pyproject.toml` is empty. The eight
-commits after it are three skeletor upgrades, the drainer schedule and the
-merges, so every `protopilot/` location cited below still holds at `81ec705`.
+Nothing in this window has been released. All of it is on `develop`, waiting for
+the release after v0.3.0.
+
+**Corrections to the last edition**
+- It said the revise verbs had no live run. `docs/TODO/living-plans.md:148-160`
+  records one, on 2026-11-11 (Risk 2).
+- It said prompts alone enforce the step cap. On the `claude-code` backend the
+  schema enforces it when a plan is first made (Risk 4).
 
 ## Metrics
 
-The collected data was taken at `81ec705`, which is HEAD. Every figure below is
-the collected data's.
+Every figure in this table is from the collected data, taken at `81ec705`. The
+Window line above is stamped later, so it also counts the two commits of PR #64.
 
 | Figure | Value |
 | ------ | ----- |
 | Commits | 155 |
 | By type | docs 47 · chore 29 · fix 22 · feat 13 · test 10 · build 3 · refactor 1 (the other 30 have no conventional type) |
-| Captures this job filed and still open (`finding_count`) | 0 |
+| Findings (`finding_count`) | 0, collected before this edition filed #65 |
 | Holding tank | 1 plan, `planned`; ready queue empty; nothing awaiting review |
 
-Most-changed files, by number of commits touching them:
-`docs/todo_index.json` 27, `docs/TODO/living-plans.md` 23, `.skeletor.json` 21,
-`docs/ARCHITECTURE.md` 21, `docs/CLI.md` 20, `protopilot/plan/pipeline.py` 19,
-`docs/assets/skeletor-version.svg` 16, `protopilot/cli.py` 14, `README.md` 11;
-then 10 each for this report and `AGENTS.md`. The collected data has no line
-counts, coverage or test results, so this report gives none.
+Most-changed files, by commits touching them: `docs/todo_index.json` 27,
+`docs/TODO/living-plans.md` 23, `.skeletor.json` 21, `docs/ARCHITECTURE.md` 21,
+`docs/CLI.md` 20, `protopilot/plan/pipeline.py` 19,
+`docs/assets/skeletor-version.svg` 16, `protopilot/cli.py` 14.
+
+The data has no line counts, coverage or test results, so none are given.
 
 ## What changed
 
-The last edition covered everything up to `0a69afe`. This section covers what
-came after it.
+Since the last edition: nothing. Across the window, the changes a release would
+carry are:
 
-**Skeletor (`.skeletor.json` v0.94.3 → v0.104.0)** — `ee10774`, `a2ec3ff`, `21b52a2`; merged in `b11423f` (PR #62) and `81ec705` (PR #63)
-- A comment-budget gate: `scripts/check_comment_budget.py`, with caps in
-  `scripts/comment_budget.json:3-8` (module 31, def 6, test 62, block 49). The
-  caps only go down. Rules are in `docs/rules/comments.md`.
-- Holds that say when they lift: `scripts/holds.py`, `scripts/holds_allowlist.yaml`,
-  `scripts/exemption_holds.py`. `pp doctor` asks the `releases_when` condition
-  (`cli/doctor.py`, documented at `scripts/template_divergence_allowlist.yaml:9-11`).
-- An identity guard, `scripts/identity.py`. `cli/__init__.py` conflicted on this
-  tree's group docstring, and the guard was ported by hand (`ee10774`).
-- `scripts/requirements.txt:19` adds `time-machine>=2.14` for `test clock-ahead`,
-  and `:22` moves `black` from 26.10.1 to 26.12.0.
-- Tests: `test_comment_budget.py`, `test_holds.py`, `test_identity.py` and
-  `test_exemption_holds.py`, plus additions to seven existing test files.
-
-**Reporting schedule (`scripts/reporting/jobs.py`, `scripts/reporting_schedule_allowlist.yaml`)** — `a1512b2`
-- The `agent-task` and `agent-fix` drainers come off the schedule allowlist, so
-  `pp report cron --install` now schedules them. `jobs.py:385-389` moves them
-  from nightly to Wednesdays at 02:15 and 03:15.
-
-**Issues**
-- #54 (a redirecting URL becomes two sources) was closed as not planned on
-  2026-12-15. The limit stays documented beside `ledger.normal` (`5c9e8e6`).
+- **CLI:** the prototyping layer is removed (`bb5058b`), a breaking change. A
+  brief can be stated with `--goal`, `--for`, `--horizon`, `--must` and `--not`
+  (`dbfd81b`).
+- **Revising a plan:** `proto answer`, `proto topic add`, `drop` and `rename`, and
+  `proto research` (merged in `667b2fd`, PR #44).
+- **Research:** a refused stream is kept and asked once more (`434c498`,
+  `7175d96`). A finding can cite every page it draws on (`8c7e14b`). Transcripts
+  no longer record the machine (`1263f73`).
+- **Plan output:** first steps have word caps (`9ee1427`). A step on a topic with
+  no backing is flagged and raises a question (`2c26471`).
+- **Repository:** the tree was scrubbed and marked public (`45b57ec`, `589fc97`).
+- **Tooling:** skeletor is at v0.104.0 (`21b52a2`). The two agent-lane drainers
+  run weekly, on Wednesdays (`a1512b2`).
 
 ## Risks
 
-1. **Unattended draft PRs now come from this tree every week.** This is new this
-   window. The two lane drainers open a draft PR from the `agent-task` and
-   `agent-bug` lanes, with no person present (`scripts/reporting/jobs.py:302`,
-   `:312`, `:385`). The holding tank's ready queue is empty, so the first runs
-   only have filed captures to draw from. This report did not check whether the
-   crontab was reinstalled after `a1512b2`. **Not filed:** switching them on was
-   a decision, and it has been made.
-2. **The next release breaks every v0.3.0 user of the app verbs.** This is
-   unchanged. Fourteen commands are removed outright (`bb5058b`). The only notice
-   is `OLD_ROWS` (`protopilot/cli.py:40`), and only `proto ls` prints it (`:592`).
-   The spec's CI-at-merge-SHA box is still unticked
-   (`docs/implementations/spec/remove-prototyping.md:426`). **Not filed:** release
-   notes belong to the release skill.
-3. **Five verbs that rewrite a plan in place ship with no live run behind them.**
-   All the evidence comes from scripted backends in `tests/test_plan_revise*.py`.
-   The dogfood record has no revise run (`docs/TODO/living-plans.md:114-148`). The
-   replay rules (`protopilot/plan/ledger.py:191-249`) had two corrections after
-   merge review (`5f31965`, `5c5e9e0`).
-4. **`topic add` and `research` leave *Where to start* as it was**
-   (`docs/TODO/living-plans.md:261-263`). One answer closes two open questions
-   that have the same text (`protopilot/cli.py:474-477`). `TopicResearch.topic`
-   is not checked as a slug (`protopilot/plan/model.py:153`). **Not filed:** all
-   three are already work in the holding-tank plan (`living-plans.md:302-305`).
-5. **Transcripts written before `1263f73` still carry the machine fingerprint**,
-   because the scrub runs only on new calls (`protopilot/llm.py:305`). None is
-   tracked here. **Not filed:** whether to rewrite evidence that is already hashed
-   is a decision.
-6. **`--not` and the step cap are still enforced by prompts alone**
-   (`protopilot/plan/passes/scope.py:96`, `protopilot/plan/passes/start.py:55-64`,
-   `protopilot/plan/passes/repair.py:45-46`). `deep` has never run live, and on
-   the API backend research is refused (`protopilot/llm.py:124-129`). **Not
-   filed:** these need live calls.
-7. **This report lands on `develop` with no person reading it.** The anchor check
-   only confirms that the frontmatter fields exist
-   (`scripts/docs/release_window.py:177-199`). **Not filed:** that check is
-   template-owned.
+None of these is new code risk since the last edition. Risk 3 is newly reported.
+
+1. **The next release breaks v0.3.0 users of the app commands.** Fourteen
+   commands are gone (`bb5058b`). The only notice in the CLI is `OLD_ROWS`
+   (`protopilot/cli.py:40`), printed by `proto ls` alone (`:592`). **Not filed:**
+   release notes belong to the release skill.
+2. **The revise verbs have been used live once, before later fixes.** That use
+   covered `answer`, `topic add` and `research`
+   (`docs/TODO/living-plans.md:148-151`). The record shows no live `topic drop` or
+   `topic rename`, and no live revise run since the refused-stream fixes
+   (`434c498`, `7175d96`). **Not filed:** this needs live calls.
+3. **Two documents every agent is sent to still describe a private repository.**
+   The visibility check is ticked as `PUBLIC`
+   (`docs/implementations/spec/scrub-for-public.md:153`).
+   - `docs/NOTES.md:52` says "The repo is still private". **Filed as #65.**
+   - `AGENTS.md:204-212` allows direct commits to `develop` and says the exemption
+     expires the day the repo goes public. Direct commits have continued, most
+     recently `a1512b2`. **Not filed:** keeping or ending the exemption is the
+     maintainer's decision.
+4. **`--not` is never checked, and the step cap is only partly enforced.**
+   - `--not` reaches the model as prompt text (`protopilot/plan/passes/__init__.py:85-87`,
+     `protopilot/plan/passes/scope.py:73`). No check in
+     `protopilot/plan/verify.py` reads it.
+   - The step cap is a schema pattern only while a plan has no steps
+     (`protopilot/plan/passes/start.py:63-64`). Repair and promotion only ask for
+     it. The API backend turns the pattern into a description
+     (`protopilot/llm.py:99-121`), and `start.apply` does not check length
+     (`protopilot/plan/passes/start.py:114-122`).
+   - **Not filed:** `start.py:55-61` gives the reason for the looser cap, and
+     whether to check `--not` is a design choice.
+5. **Three known gaps in revising a plan have no task box.** Phase 2's boxes are
+   all ticked (`docs/TODO/living-plans.md:229-240`), so work driven by the boxes
+   would miss them:
+   - Refreshing *Where to start* after `topic add` or `research` was decided on
+     2026-11-25 and is not built (`:261-263`).
+   - One answer closes two open questions with the same text (`:302-303`,
+     `protopilot/cli.py:477`).
+   - `TopicResearch.topic` is not validated as a slug (`:304-305`,
+     `protopilot/plan/model.py:153`).
+   - **Not filed:** the plan already records all three.
+6. **Transcripts written before `1263f73` keep the machine's details.** The scrub
+   runs only on new calls (`protopilot/llm.py:305`, called at `:479`). **Not
+   filed:** rewriting evidence that is already hashed is a decision.
+7. **This report merges with no person reading it** (`AUTO_PUSH`,
+   `scripts/reporting/jobs.py:379`). The anchor check reads its frontmatter and
+   Window line, not its claims (`scripts/docs/release_window.py:175-200`). Both
+   corrections above were errors that reached `develop` this way. **Not filed:**
+   auto-merge was switched on deliberately.
+
+**Closed from the last edition:** whether the drainers are installed.
+`./pp report cron --check` matches the live crontab. `./pp report watch` shows
+both ran on 2026-12-16 and 2026-12-23 and found nothing workable. #65 is in the
+`agent-task` lane, next due 2026-12-30 at 02:15.
 
 ## What is unfinished
 
-1. [Living Plans](../../TODO/living-plans.md) is `planned`, not ready, and is
-   unchanged since the last edition. Phase 2 has all of its boxes ticked
-   (`docs/TODO/living-plans.md:229-240`). Phase 1 has none ticked (`:87-102`), and
-   the operator still has five lines open on both agent runs (`:128`, `:146`).
-   Phases 3–5 and the acceptance list have not started (`:343-477`).
+The ready queue is empty. The holding tank has one plan:
 
-No GitHub issues are open. Two deferred items from filed plans are still open:
-API research (`docs/implementations/spec/plan-prototypes.md:144`, `:217`) and the
-CI check after the removal (`docs/implementations/spec/remove-prototyping.md:426`).
+1. [Living Plans](../../TODO/living-plans.md) is `planned`, not ready.
+   - **Phase 1** has no box ticked (`docs/TODO/living-plans.md:87-102`). It waits
+     on the operator: their five lines are open for both agent runs (`:128`, `:146`).
+   - **Phase 2** is built, apart from the gaps in Risk 5.
+   - **Phases 3–5** and the acceptance list have no box ticked (`:343-478`).
+
+Outside the tank, #65 is the only open issue. Filed plans still carry two deferred
+items: API-backend research (`docs/implementations/spec/plan-prototypes.md:144`,
+`:217`), which Living Plans has since ruled out (`docs/TODO/living-plans.md:432-434`),
+and the CI check after the removal
+(`docs/implementations/spec/remove-prototyping.md:426`).
