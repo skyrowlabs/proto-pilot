@@ -201,19 +201,7 @@ never from an unattended agent.
 **Base branch: `develop`.** New branches are cut from it; every PR targets it.
 Never commit directly to `main`.
 
-**In this repo, committing directly to `develop` is normal** — no branch, no PR.
-That is a standing decision made while proto.pilot is private and single-author,
-and it is the same trade the workspace guide names in the other direction: *two
-branches are what an audience costs*. `develop` and `main` already exist because
-the repo is being prepared to go public, but while nobody outside can clone it
-there is no second reader for a PR to inform. **The day the repo goes public,
-this paragraph expires** and Rules 7 and 8 apply as written. Do not extend the
-exemption to `main`, which stays the released ref and is only ever reached by
-merge.
-
 ### 8. Open Every PR as a Draft
-
-(Applies when a PR is opened at all — see the exemption in Rule 7.)
 
 `gh pr create --draft`. Mark it ready only when you believe it is green.
 
