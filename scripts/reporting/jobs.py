@@ -391,13 +391,8 @@ AUTO_PUSH.add("repo-report")
 
 
 # The lane drainers run weekly, not nightly; the workspace staggers the day across repos.
-from dataclasses import replace as _replace  # noqa: E402
-
-_WEEKLY_DRAIN = {"agent-task": ("Wed 02:15", "15 2 * * 3"), "agent-fix": ("Wed 03:15", "15 3 * * 3")}
-JOBS = [
-    _replace(j, cadence=_WEEKLY_DRAIN[j.key][0], cron=_WEEKLY_DRAIN[j.key][1]) if j.key in _WEEKLY_DRAIN else j
-    for j in JOBS
-]
+SCHEDULE["agent-task"] = ("Wed 02:15", "15 2 * * 3")
+SCHEDULE["agent-fix"] = ("Wed 03:15", "15 3 * * 3")
 
 
 # ── Skeletor's again below this line ─────────────────────────────────────────
