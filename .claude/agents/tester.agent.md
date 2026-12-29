@@ -51,7 +51,7 @@ lower it. Same for coverage. A ratchet is not a target: never chase the number.
 ## Finding where a test buys the most
 
 ```bash
-pp test coverage -w 20    # worst-covered modules — pick the one touching this feature
+./pp test coverage -w 20    # worst-covered modules — pick the one touching this feature
 ```
 
 ## Report
