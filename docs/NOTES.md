@@ -779,8 +779,9 @@ is the last commit that holds it.
   - **Two CLIs.** `proto` is the product (installed, `[project.scripts]`);
     `./pp` is this repo's tooling (repo-root, `cli/`). Separate env prefixes,
     `PROTOPILOT_*` and `PP_*`. AGENTS.md Rule 15.
-  - **Direct commits to `develop` are normal here**, recorded in AGENTS.md
-    Rule 7 with its expiry: the exemption ends the day the repo goes public.
+  - ~~**Direct commits to `develop` are normal here.**~~ Ended 2026-12-29, because
+    the repo is public: every change reaches `develop` by pull request (AGENTS.md
+    Rules 7 and 8).
   - **The scaffold's CI does not run on pushes to `develop`** — it ships
     `push: [main]` plus pull-request events, which is right for a PR-only flow
     and would have left every commit here ungated. `develop` was added to the
