@@ -415,6 +415,12 @@ AUTO_PUSH.add("repo-report")
 SCHEDULE["agent-task"] = ("Wed 02:15", "15 2 * * 3")
 SCHEDULE["agent-fix"] = ("Wed 03:15", "15 3 * * 3")
 
+# Scheduled jobs bill the Panzer seat. `with-seat` is host tooling that supplies its token;
+# with no GitHub variable named, `gh` stays on this host's own login.
+SEATS += (Seat("team3", "the Panzer seat", "REPORTING_CLAUDE_OAUTH_TOKEN_TEAM3"),)
+CRON_SEAT = "team3"
+CRON_WRAPPER = "$HOME/.local/bin/with-seat team3"
+
 
 # ── Skeletor's again below this line ─────────────────────────────────────────
 #
