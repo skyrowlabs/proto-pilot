@@ -47,17 +47,6 @@ is the last commit that holds it.
   the test suite.
 
 
-## Open — going public
-
-- **The repo is still private.** Everything else on the public path is done
-  (licence, CI, badges, tag, `develop`), but the badges render as broken images
-  to anyone but the owner until the visibility flips. That flip is the one step
-  here that is not a commit.
-- ~~**No `CONTRIBUTING.md`, issue templates, `dependabot.yml` or `CODEOWNERS`.**~~
-  All four arrived with the skeletor `governed` tier on 2026-09-01. They are
-  the scaffold's generic wording; read against this project on 2026-11-24 and
-  kept as they are.
-
 ## Open — found in a neighbour, to report not fix
 
 - **`check_doc_tables.py` was green having looked at 4 documents out of 24, and
@@ -511,6 +500,17 @@ is the last commit that holds it.
   the natural scoreboard. It is an experiment with a built-in grader, not a swap.
 
 ## Resolved
+
+- **2026-11-24 — going public: both open items are closed.**
+
+  - ~~**The repo is still private.**~~ Resolved 2026-11-24: the repo is public,
+    after the scrub filed at
+    [docs/implementations/spec/scrub-for-public.md](implementations/spec/scrub-for-public.md).
+    Anything committed here can be read by anyone.
+  - ~~**No `CONTRIBUTING.md`, issue templates, `dependabot.yml` or `CODEOWNERS`.**~~
+    All four arrived with the skeletor `governed` tier on 2026-09-01. They are
+    the scaffold's generic wording; read against this project on 2026-11-24 and
+    kept as they are.
 
 - **2026-11-11 — removed with the prototyping layer.** Every item below was open
   against `proto new`, a target, the console, the web front end, Docker or `gc`.
